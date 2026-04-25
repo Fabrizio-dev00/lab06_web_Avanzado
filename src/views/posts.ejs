@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media - Posts</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="glass container" style="width: calc(100% - 4rem); max-width: 1200px; margin-top: 1rem;">
+    <a href="/" class="brand">Social Media</a>
+    <div class="nav-links">
+      <a href="/">Inicio</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="header-flex">
+      <h2>Publicaciones</h2>
+      <a href="/posts/create" class="btn">
+        <i class="material-icons">add</i> Nuevo Post
+      </a>
+    </div>
+
+    <% if (posts && posts.length > 0) { %>
+      <div class="grid">
+        <% posts.forEach(post => { %>
+          <div class="card glass">
+            <img src="<%= post.imageUrl || 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=600' %>" alt="Imagen del post" class="card-img">
+            
+            <div class="card-body">
+              <h3 class="card-title"><%= post.title %></h3>
+              <p class="card-text"><%= post.content %></p>
+              
+              <% if (post.hashtags && post.hashtags.length > 0) { %>
+                <div class="tags">
+                  <% post.hashtags.forEach(tag => { %>
+                    <span class="tag">#<%= tag %></span>
+                  <% }) %>
+                </div>
+              <% } %>
+            </div>
+
+            <div class="card-footer">
+              <div class="author">
+                <i class="material-icons" style="font-size: 1rem; vertical-align: middle;">person</i> 
+                <%= post.user ? post.user.name : 'Desconocido' %>
+              </div>
+              <div class="actions">
+                <a href="/posts/edit/<%= post._id %>" class="btn-icon" title="Editar">
+                  <i class="material-icons">edit</i>
+                </a>
+                <form action="/posts/delete/<%= post._id %>" method="POST" onsubmit="return confirm('¿Seguro que deseas eliminar este post?');">
+                  <button type="submit" class="btn-danger btn-icon" title="Eliminar">
+                    <i class="material-icons">delete</i>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="glass empty-state">
+          <i class="material-icons" style="font-size: 4rem; color: var(--text-muted); margin-bottom: 1rem;">article</i>
+          <h3>No hay posts disponibles</h3>
+          <p>¡Sé el primero en compartir algo interesante!</p>
+          <a href="/posts/create" class="btn" style="margin-top: 1.5rem;">Crear Post</a>
+      </div>
+    <% } %>
+  </div>
+
+</body>
+</html>
